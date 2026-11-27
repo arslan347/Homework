@@ -27,7 +27,6 @@ PENTAL_COUNT = 8
 PENTAL_RADIUS = 30
 CENTER_RADIUS = 20
 PENTAL_COLOR = "darkgreen"
-CENTER_COLOR = "pink"
 STEM_COLOR = "yellow"
 
 # Декор
@@ -46,7 +45,6 @@ BLADE_COUNT = 15
 BLADE_HEIGHT = 25
 START_X = 70
 START_Y = 30
-
 
 # ==========================================
 # ПАРА 2 - ОБЛАКО
@@ -69,7 +67,6 @@ for circle_x, circle_y, radius in cords:
     t.circle(radius)
     t.end_fill()
 
-
 # ==========================================
 # ПАРА 4 - СЕРДЕЧКО
 # ==========================================
@@ -78,11 +75,11 @@ t.goto(-300, 50)
 t.pendown()
 t.color(HEART_COLOR)
 t.begin_fill()
-t.setheading(140)
+t.setheading(50)
 t.forward(MOVEMENT_1)
-t.circle(CIRCLE_1, extent=200)
-t.setheading(220)
-t.circle(CIRCLE_1, extent=200)
+t.circle(CIRCLE_1, extent=210)
+t.setheading(130)
+t.circle(CIRCLE_1, extent=210)
 t.forward(MOVEMENT_1)
 t.end_fill()
 
@@ -109,48 +106,48 @@ t.write(arg="Пусть каждый день будет ярким!", align="ce
 # ==========================================
 # ПАРА 3 - ЦВЕТОК
 # ==========================================
-def cvetok(x_stebel, x_lepetki, x_center):
+def cvetok(x, y, CENTER_COLOR):
     t.color(PENTAL_COLOR)
     t.width(STEM_WIDTH)
     t.penup()
-    t.goto(x_stebel, -300)
+    t.goto(x + 10, -300)
     t.pendown()
     t.setheading(90)
     t.forward(STEM_LENGTH)
     t.width(1)
-    
+
     t.color(CENTER_COLOR)
     for i in range(PENTAL_COUNT):
         t.penup()
-        t.goto(x_lepetki, -180)
+        t.goto(x + 10, y +10)
         t.pendown()
         t.setheading(i * 45)
         t.begin_fill()
         t.circle(PENTAL_RADIUS, extent=180)
         t.circle(PENTAL_RADIUS, extent=180)
         t.end_fill()
-        
+
     t.penup()
-    t.goto(x_center, -180)
+    t.goto(x, y)
     t.pendown()
     t.color(STEM_COLOR)
     t.begin_fill()
     t.circle(CENTER_RADIUS)
     t.end_fill()
 
-# Вызов функции для рисования трех цветков (значения с 4-го скрина)
-cvetok(x_stebel=0, x_lepetki=0, x_center=0)
-cvetok(x_stebel=200, x_lepetki=200, x_center=200)
-cvetok(-200, -200, -200)
 
+# Вызов функции для рисования трех цветков (значения с 4-го скрина)
+cvetok(-200, -180, "pink")
+cvetok(0, -180, "blue")
+cvetok(200, -180, "red")
 
 # ==========================================
 # Трава
 # ==========================================
 t.color(GRASS_COLOR)
-for i in range(12):
+for i in range(120):
     t.penup()
-    t.goto(-300 + i * 25, -300)
+    t.goto(-390 + i * 20, -300)
     t.pendown()
     d = 1 if i % 2 == 0 else -1
     t.setheading(75 + (i % 5) * 10)
@@ -160,7 +157,6 @@ for i in range(12):
         t.forward(10)
         t.left(5 * d)
     t.width(1)
-
 
 # ==========================================
 # ПАРА 1 - СОЛНЫШКО
