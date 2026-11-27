@@ -1,6 +1,5 @@
 import turtle
 
-# --- Базовая настройка экрана и черепахи ---
 t = turtle.Turtle()
 t.speed(0)
 t.hideturtle()
@@ -8,8 +7,8 @@ screen = turtle.Screen()
 screen.bgcolor("lightblue")
 screen.setup(width=800, height=700)
 
-# --- Константы ---
-# Лучи
+
+# Солнце
 RAYS_COUNT = 16
 RAY_LENGTH = 90
 SUN_RADIUS = 60
@@ -46,9 +45,8 @@ BLADE_HEIGHT = 25
 START_X = 70
 START_Y = 30
 
-# ==========================================
-# ПАРА 2 - ОБЛАКО
-# ==========================================
+#ОБЛАКО
+
 t.color(CLOUD_COLOR)
 cords = [
     (100, 280, 40),
@@ -67,9 +65,7 @@ for circle_x, circle_y, radius in cords:
     t.circle(radius)
     t.end_fill()
 
-# ==========================================
-# ПАРА 4 - СЕРДЕЧКО
-# ==========================================
+#СЕРДЕЧКО
 t.penup()
 t.goto(-300, 50)
 t.pendown()
@@ -103,9 +99,9 @@ t.color(COLOR_TEXT_2)
 t.write(arg="Пусть каждый день будет ярким!", align="center", font=("Arial", 14, "normal"))
 
 
-# ==========================================
-# ПАРА 3 - ЦВЕТОК
-# ==========================================
+
+# ЦВЕТОК
+
 def cvetok(x, y, CENTER_COLOR):
     t.color(PENTAL_COLOR)
     t.width(STEM_WIDTH)
@@ -136,14 +132,11 @@ def cvetok(x, y, CENTER_COLOR):
     t.end_fill()
 
 
-# Вызов функции для рисования трех цветков (значения с 4-го скрина)
 cvetok(-200, -180, "pink")
 cvetok(0, -180, "blue")
 cvetok(200, -180, "red")
 
-# ==========================================
 # Трава
-# ==========================================
 t.color(GRASS_COLOR)
 for i in range(120):
     t.penup()
@@ -158,9 +151,8 @@ for i in range(120):
         t.left(5 * d)
     t.width(1)
 
-# ==========================================
-# ПАРА 1 - СОЛНЫШКО
-# ==========================================
+# Солнце
+
 t.color(RAY_COLOR)
 t.width(RAY_WIDTH)
 for i in range(RAYS_COUNT):
@@ -179,5 +171,5 @@ t.begin_fill()
 t.circle(SUN_RADIUS)
 t.end_fill()
 
-# Завершение работы
+
 turtle.done()
